@@ -14,35 +14,68 @@
     <div><h1>My Smart Shopping</h1><p>One list for every shop</p></div>
   </header>
   <main>
-    <section class="add-panel">
-      <label for="itemInput">What do you need?</label>
-      <div class="entry-row">
-        <input id="itemInput" autocomplete="off" placeholder="e.g. apples from Aldi">
-        <button id="micBtn" class="mic" type="button" aria-label="Speak item">🎙️</button>
+    <section id="authPanel" class="panel auth-panel">
+      <h2>Family shopping login</h2>
+      <p class="subtext">Sign in or create your own account. Your family list syncs across both phones.</p>
+      <label for="emailInput">Email address</label>
+      <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="passwordInput">Password</label>
+      <input id="passwordInput" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+      <div class="auth-actions">
+        <button id="loginBtn" class="primary" type="button">Log in</button>
+        <button id="registerBtn" class="secondary" type="button">Create account</button>
       </div>
-      <div class="controls">
-        <select id="storeSelect" aria-label="Choose store">
-          <option value="ALDI">ALDI</option>
-          <option value="Spudshed">Spudshed</option>
-          <option value="Woolworths">Woolworths</option>
-          <option value="Coles">Coles</option>
-          <option value="Indian Grocery">Indian Grocery</option>
-          <option value="Other">Other</option>
-        </select>
-        <button id="addBtn" class="primary" type="button">Add item</button>
-      </div>
-      <p class="hint">Type “apples from Aldi”, or choose a shop before adding.</p>
-      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="authStatus" class="status" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="toolbar">
-      <h2>Shopping lists</h2>
-      <button id="clearDoneBtn" class="text-btn" type="button">Clear completed</button>
+    <section id="familyPanel" class="panel hidden">
+      <h2>Connect your family list</h2>
+      <p class="subtext">Create one shared list, or join using the code from the other family member.</p>
+      <button id="createFamilyBtn" class="primary full" type="button">Create family list</button>
+      <div class="join-row">
+        <input id="inviteInput" autocomplete="off" placeholder="Enter family invite code">
+        <button id="joinFamilyBtn" class="secondary" type="button">Join</button>
+      </div>
+      <p id="familyStatus" class="status" role="status" aria-live="polite"></p>
     </section>
-    <div id="lists" class="lists"></div>
-    <p class="privacy-note">This first version saves items on this device only. Shared family syncing and Microsoft To Do connection will be added in the next stages.</p>
+
+    <section id="appPanel" class="hidden">
+      <div class="account-bar">
+        <div><strong id="signedInEmail"></strong><div class="subtext" id="syncStatus">Connecting…</div></div>
+        <button id="logoutBtn" class="text-btn" type="button">Log out</button>
+      </div>
+      <section class="panel family-code-panel">
+        <div><strong>Family invite code</strong><p class="subtext">Share this code with your wife so she can join this list.</p></div>
+        <div class="code-row"><code id="familyCode">—</code><button id="copyCodeBtn" class="secondary" type="button">Copy code</button></div>
+      </section>
+      <section class="add-panel">
+        <label for="itemInput">What do you need?</label>
+        <div class="entry-row">
+          <input id="itemInput" autocomplete="off" placeholder="e.g. apples from Aldi">
+          <button id="micBtn" class="mic" type="button" aria-label="Speak item">🎙️</button>
+        </div>
+        <div class="controls">
+          <select id="storeSelect" aria-label="Choose store">
+            <option value="ALDI">ALDI</option><option value="Spudshed">Spudshed</option>
+            <option value="Woolworths">Woolworths</option><option value="Coles">Coles</option>
+            <option value="Indian Grocery">Indian Grocery</option><option value="Other">Other</option>
+          </select>
+          <button id="addBtn" class="primary" type="button">Add item</button>
+        </div>
+        <p class="hint">Type “apples from Aldi”, or choose a shop before adding.</p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="toolbar"><h2>Shopping lists</h2><button id="clearDoneBtn" class="text-btn" type="button">Clear completed</button></section>
+      <div id="lists" class="lists"></div>
+      <p class="privacy-note">Your family list is stored securely in Firebase and shared only with members of your family list.</p>
+    </section>
   </main>
-  <footer>My Smart Shopping · Version 1</footer>
+  <footer>My Smart Shopping · Version 2</footer>
+
+  <!-- Firebase compat SDKs; configuration below is your Firebase web app config. -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
