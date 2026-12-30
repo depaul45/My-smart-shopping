@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18343a">
+  <title>My Smart Shopping</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-mark">🛒</div>
+    <div><h1>My Smart Shopping</h1><p>One list for every shop</p></div>
+  </header>
+  <main>
+    <section class="add-panel">
+      <label for="itemInput">What do you need?</label>
+      <div class="entry-row">
+        <input id="itemInput" autocomplete="off" placeholder="e.g. apples from Aldi">
+        <button id="micBtn" class="mic" type="button" aria-label="Speak item">🎙️</button>
+      </div>
+      <div class="controls">
+        <select id="storeSelect" aria-label="Choose store">
+          <option value="ALDI">ALDI</option>
+          <option value="Spudshed">Spudshed</option>
+          <option value="Woolworths">Woolworths</option>
+          <option value="Coles">Coles</option>
+          <option value="Indian Grocery">Indian Grocery</option>
+          <option value="Other">Other</option>
+        </select>
+        <button id="addBtn" class="primary" type="button">Add item</button>
+      </div>
+      <p class="hint">Type “apples from Aldi”, or choose a shop before adding.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="toolbar">
+      <h2>Shopping lists</h2>
+      <button id="clearDoneBtn" class="text-btn" type="button">Clear completed</button>
+    </section>
+    <div id="lists" class="lists"></div>
+    <p class="privacy-note">This first version saves items on this device only. Shared family syncing and Microsoft To Do connection will be added in the next stages.</p>
+  </main>
+  <footer>My Smart Shopping · Version 1</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "My Smart Shopping",
+  "short_name": "Smart Shopping",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f5",
+  "theme_color": "#18343a",
+  "description": "A simple family shopping list organised by store."
+}
